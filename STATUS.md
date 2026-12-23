@@ -1,7 +1,9 @@
 # GeoAgent M1 verification and release review | 2026-12-23
 
-Local integration passed. The reviewed source set is ready for a separate
-publication decision. At review time, main had no commits or remotes.
+M1 was published to [willbl3/geoagent](https://github.com/willbl3/geoagent).
+The public default branch is `main`. [Checks passed](https://github.com/willbl3/geoagent/actions/runs/51459664943)
+for `b6d9dae5286aa23d9563648f7b51865f06dbfe60`. The local publisher
+correction and handoff updates postdate that commit. No republish is needed.
 
 ## Dallas snapshot
 
@@ -53,7 +55,7 @@ timestamp. See the [GIS review](docs/data-catalog.md) for limits and rights.
 - **Release review** found 48 proposed files that passed the allowlist and Gitleaks
   directory scan, including both locks. Only data/registry.json is eligible
   under data/. No extracts, exports, bundles, caches or credentials belong
-  in the repository. There is no commit history to scan yet.
+  in the repository. The initial release scan covered the proposed files.
 
 ## Reproduction and release boundary
 
@@ -72,7 +74,8 @@ Only the original code and documentation are offered under MIT.
 The [City service review](docs/data-catalog.md#rights-boundary) supports
 the source-only scope of `-RightsReviewed`. No dataset license is inferred.
 
-Release code only after explicit publication authorization. Recheck the
-receipt and intended files, scan the first commit, then confirm the remote
-identity, SHA and CI outcome as part of publication. Redistribution of City
-data, derived exports or screenshots has not been cleared.
+The initial publisher now quotes the GitHub CLI field list for PowerShell
+and checks the URL, visibility and default branch. Only its read-only final
+check is appropriate against the existing repository. Keep future edits
+on the normal Git review path. Redistribution of City data, derived exports
+or screenshots has not been cleared.

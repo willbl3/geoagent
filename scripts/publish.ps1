@@ -59,5 +59,11 @@ try {
     }
     $head = Invoke-Checked gh api --hostname github.com "repos/$repo/commits/main" --jq .sha
     if ($head -ne (Invoke-Checked git rev-parse HEAD)) { throw 'Remote SHA mismatch.' }
-    Invoke-Checked gh repo view "github.com/$repo" --json url,visibility,defaultBranchRef
+    # Keep the CLI field list a single argument through the PowerShell wrapper.
+    $view = (Invoke-Checked gh repo view "github.com/$repo" --json 'url,visibility,defaultBranchRef') | ConvertFrom-Json
+    if ($view.url -cne "https://github.com/$repo" -or $view.visibility -cne 'PUBLIC' -or
+        $view.defaultBranchRef.name -cne 'main') {
+        throw 'Unexpected GitHub URL, visibility or default branch. Inspect the existing repository.'
+    }
+    $view
 } finally { Pop-Location }
