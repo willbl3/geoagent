@@ -1,0 +1,38 @@
+{
+  "publisher": "City of Dallas GIS Services",
+  "coverage": "City of Dallas, Texas",
+  "source_crs": "EPSG:2276",
+  "transfer_crs": "EPSG:4326",
+  "analysis_crs": "EPSG:32614",
+  "license": "City source terms apply. No redistribution license verified. Local acquisition only.",
+  "vintage": "Live service snapshot. Feature survey dates unknown.",
+  "layers": {
+    "libraries": {
+      "url": "https://gis.dallascityhall.com/arcgis/rest/services/Crm_public/CrmLayers/MapServer/6",
+      "name": "LIBRARY",
+      "attributes": [
+        "ADDRESS"
+      ],
+      "geometry": "Point",
+      "limitation": "Mapped sites may include inactive branches."
+    },
+    "parks": {
+      "url": "https://gis.dallascityhall.com/arcgis/rest/services/Crm_public/CrmLayers/MapServer/16",
+      "name": "PARK_NAME",
+      "attributes": [
+        "ADDRESS",
+        "PARK_TYPE",
+        "OWNED_BY"
+      ],
+      "geometry": "Polygon",
+      "limitation": "Mapped park records. Access and opening hours unverified."
+    },
+    "city": {
+      "url": "https://gis.dallascityhall.com/arcgis/rest/services/Basemap/CityLimits/MapServer/0",
+      "name": "CITY",
+      "attributes": [],
+      "geometry": "Polygon",
+      "limitation": "Municipal reference boundary, unsuitable for surveying."
+    }
+  }
+}

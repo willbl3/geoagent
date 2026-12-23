@@ -1,0 +1,29 @@
+{
+  "name": "geoagent-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "lint": "eslint src",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "maplibre-gl": "^5.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "lucide-react": "^0.525.0"
+  },
+  "devDependencies": {
+    "@types/geojson": "^7946.0.16",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "typescript": "~5.9.2",
+    "vite": "^7.1.0",
+    "eslint": "^9.30.0",
+    "typescript-eslint": "^8.38.0",
+    "@eslint/js": "^9.30.0",
+    "@playwright/test": "^1.55.0"
+  }
+}
